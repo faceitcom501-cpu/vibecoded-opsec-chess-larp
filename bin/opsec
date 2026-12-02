@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+SCRIPT="$(readlink -f -- "${BASH_SOURCE[0]}")"; ROOT="$(cd -- "$(dirname -- "$SCRIPT")/.." && pwd)"
+
+for dep in fzf gum chafa mpv ffplay; do
+    if ! command -v "$dep" >/dev/null 2>&1; then
+        echo "Missing dependency: $dep"
+        echo "Install fzf, gum, chafa, mpv and ffmpeg."
+        exit 1
+    fi
+done
+
+while true; do
+    choice=$(printf '%s\n' \
+        "♟  chesslarp" \
+        "💀  ihatechess" \
+        "⚡  wittylarp" \
+        "⏱  2.13 seconds" \
+        "🤫  SUPER DUPER SECRET 🤫 🗿 💀 🤖 🧍" \
+        "🔐  SECRET ACCESS" \
+        "🐧  EXIT TO REALITY" |
+        fzf --layout=reverse \
+            --border=double \
+            --border-label=" ♟ OPSEC TERMINAL CINEMA ♟ " \
+            --header=$'LINUX BTW | TERMINAL BTW\n\n[SYSTEM STATUS: EXTREMELY LINUX]\n> sudo pacman -S chess-skills\n> Wayland is not a personality trait.\n> I USE LINUX BTW\n> 100 ELO. 100% TERMINAL LARP.' \
+            --preview="chafa --format symbols --colors full --size 40x24 '$ROOT/assets/images/linus.jpg'" \
+            --preview-window=right:50%:wrap \
+            --bind="ctrl-g:execute($ROOT/bin/android-space)") || break
+
+    case "$choice" in
+        "♟  chesslarp") "$ROOT/bin/chesslarp" ;;
+        "💀  ihatechess") "$ROOT/bin/ihatechess" ;;
+        "⚡  wittylarp") "$ROOT/bin/wittylarp" ;;
+        "⏱  2.13 seconds") "$ROOT/bin/2.13" ;;
+        "🤫  SUPER DUPER SECRET"*)
+            clear
+            gum style --border double --border-foreground 196 --foreground 196 --padding "2 4" --align center --bold "🗿 NPC DETECTED 🗿 100 ELO BTW 💀🤖🧍"
+            echo
+            gum style --foreground 46 "Uses Linux btw."
+            gum style --foreground 39 "Custom terminal btw."
+            gum style --foreground 201 "Linux enthusiast btw."
+            gum style --foreground 226 "Chess skills: not found."
+            echo
+            gum style --border double --border-foreground 46 --foreground 46 --padding "1 4" --align center --bold "CLASSIFIED ACCESS CODE
+
+73556"
+            echo
+            gum style --foreground 196 --bold "THIS LAPTOP OWNER ONLY HAS 100 ELO BTW AND LARPS EVERYTHING"
+            read -r -p "Press Enter to return..."
+            ;;
+        "🔐  SECRET ACCESS")
+            clear
+            gum style --border double --border-foreground 46 --foreground 46 --padding "1 4" --align center --bold "╔══════════════════════════════╗
+║       BLACK SITE TERMINAL    ║
+║          LEVEL 5 ACCESS      ║
+╚══════════════════════════════╝"
+            echo
+            gum style --foreground 244 "  SECURE CONNECTION ESTABLISHED"
+            gum style --foreground 196 "  CLASSIFIED // AUTHORIZED PERSONNEL ONLY"
+            echo
+            password=$(gum input --password --placeholder "ENTER ACCESS CODE")
+            if [[ "$password" == "73556" ]]; then
+                clear
+                gum style --border double --border-foreground 46 --foreground 46 --padding "2 5" --align center --bold "ACCESS GRANTED
+
+WELCOME, OPERATOR
+
+INITIATING PROJECT BOOM..."
+                sleep 2
+                "$ROOT/bin/boom"
+            else
+                clear
+                gum style --border double --border-foreground 196 --foreground 196 --padding "2 5" --align center --bold "ACCESS DENIED
+
+INVALID ACCESS CODE
+
+INTRUSION LOGGED."
+                sleep 2
+            fi
+            ;;
+        "🐧  EXIT TO REALITY")
+            clear
+            count=0
+            sure_text=""
+            while (( count < 50 )); do
+                if gum confirm --affirmative "Yes" --negative "No" "Are you sure${sure_text}?"; then
+                    ((count+=1))
+                    sure_text+=" sure"
+                    clear
+                    gum style --border double --border-foreground 196 --foreground 196 --padding "2 4" --align center --bold "$(printf 'SURE %.0s' $(seq 1 "$count"))"
+                    sleep 0.5
+                else
+                    break
+                fi
+            done
+            if (( count == 50 )); then
+                clear
+                gum style --border double --border-foreground 46 --padding "2 4" --align center --bold "YOU HAVE ESCAPED REALITY."
+                sleep 2
+                break
+            fi
+            ;;
+    esac
+
+    echo
+    gum style --foreground 201 "[ OPSEC LARP MODE ACTIVATED ]"
+    read -r -p "Press Enter to return to the menu..."
+done

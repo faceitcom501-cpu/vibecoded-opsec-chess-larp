@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+SCRIPT="$(readlink -f -- "${BASH_SOURCE[0]}")"; ROOT="$(cd -- "$(dirname -- "$SCRIPT")/.." && pwd)"
+mpv --vo=tct --profile=sw-fast --really-quiet --video-unscaled=no --panscan=1 "$ROOT/assets/videos/ihatechess.mp4"

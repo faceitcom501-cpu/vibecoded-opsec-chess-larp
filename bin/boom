@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+SCRIPT="$(readlink -f -- "${BASH_SOURCE[0]}")"; ROOT="$(cd -- "$(dirname -- "$SCRIPT")/.." && pwd)"
+IMG="$ROOT/assets/images/boom.jpg"
+SOUND="$ROOT/assets/audio/boom.wav"
+
+restore_cursor() { tput cnorm 2>/dev/null || true; }
+trap restore_cursor EXIT INT TERM
+
+if command -v hyprctl >/dev/null 2>&1; then
+    hyprctl dispatch fullscreen 1 >/dev/null 2>&1 || true
+fi
+
+clear
+tput civis
+chafa --stretch --symbols block --size "${COLUMNS:-80}x${LINES:-24}" "$IMG"
+sleep 10
+clear
+restore_cursor
+ffplay -nodisp -autoexit -volume 85 "$SOUND" 2>/dev/null

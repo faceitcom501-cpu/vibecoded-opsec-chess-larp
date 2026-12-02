@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+SCRIPT="$(readlink -f -- "${BASH_SOURCE[0]}")"; ROOT="$(cd -- "$(dirname -- "$SCRIPT")/.." && pwd)"
+x=7
+y=-4
+vx=0
+vy=0
+
+while true; do
+    clear
+    gum style --border double --border-foreground 39 --padding "1 3" --align center "ANDROID 14" "DEEP SPACE EXPLORATION"
+    printf '\n'
+    echo " STAR SYSTEM: UNKNOWN"
+    echo " THRUST: ${vx}, ${vy}   COORDINATES: ($x, $y)"
+    echo
+    for ((j=4; j>=-4; j--)); do
+        printf " "
+        for ((i=-8; i<=8; i++)); do
+            if ((i==x && j==y)); then printf "@"
+            elif ((i==0 && j==0)); then printf "✦"
+            elif ((i==4 && j==2 || i==-5 && j==-2 || i==6 && j==-3 || i==-3 && j==3)); then printf "o"
+            elif (((i*7+j*11)%13==0)); then printf "."
+            else printf " "
+            fi
+        done
+        echo
+    done
+    echo
+    echo " W A S D  : Navigate"
+    echo " ENTER    : Activate discovered star"
+    echo " Q        : Leave the simulation"
+    if ((x==0 && y==0)); then echo " ✦ STAR DISCOVERED!"; fi
+    if ((x==4 && y==2 || x==-5 && y==-2 || x==6 && y==-3 || x==-3 && y==3)); then echo " PLANET DISCOVERED!"; fi
+
+    key=""
+    IFS= read -rsn1 key
+    if [[ -z "$key" && $x -eq 0 && $y -eq 0 ]]; then
+        ffplay -nodisp -autoexit -volume 85 "$ROOT/assets/audio/space.mp3" 2>/dev/null
+    fi
+    case "${key,,}" in
+        w) ((y++)); vy=1 ;;
+        s) ((y--)); vy=-1 ;;
+        a) ((x--)); vx=-1 ;;
+        d) ((x++)); vx=1 ;;
+        q) break ;;
+    esac
+done
+clear
+echo "TRANSMISSION ENDED."
+read -r -p "Press Enter to return..."
